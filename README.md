@@ -4,13 +4,15 @@
 > **Project family:** [AI Research Lab](https://github.com/alvarovillalbaa#ai-research-lab) · **Area:** Model post-training
 <!-- project-family:end -->
 
-Last updated: 2026-11-10
+Last updated: 2026-12-26
 
 Adapt an existing language-model checkpoint with supervised, preference, or reward-based post-training.
 
 **Status: planned.** This repository contains the product boundary, target
 interfaces, inherited requirements, and a scoped implementation backlog. It has
 no executable engine or installable package.
+
+[Post-training method discovery](docs/specs/method-discovery.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
 
 ## Independent consumer
 

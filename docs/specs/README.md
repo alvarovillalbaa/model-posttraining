@@ -1,8 +1,10 @@
 # Model post-training specification
 
-Last updated: 2026-11-10
+Last updated: 2026-12-26
 
 Status: planned. No trainer, adapter, checkpoint importer, or package exists yet.
+
+[Post-training method discovery](method-discovery.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
 
 ## Target consumer and interface
 
