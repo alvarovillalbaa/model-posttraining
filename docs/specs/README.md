@@ -52,4 +52,4 @@ A local fixture or improving training loss is not proof of model quality,
 safety, live provider acceptance, or research improvement.
 
 [Blueprint](blueprint.md) · [Backlog](backlog.md) ·
-[Source history](../sources/README.md)
+[Source history](../../SOURCES.md)
