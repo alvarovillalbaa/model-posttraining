@@ -12,7 +12,7 @@ Adapt an existing language-model checkpoint with supervised, preference, or rewa
 interfaces, inherited requirements, and a scoped implementation backlog. It has
 no executable engine or installable package.
 
-[Post-training method discovery](docs/specs/method-discovery.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
+[Post-training method discovery](docs/specs/method-discovery.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
 
 ## Independent consumer
 
