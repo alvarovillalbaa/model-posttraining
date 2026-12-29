@@ -7,3 +7,4 @@
 - [Method-discovery](docs/specs/method-discovery.md)
 - [Original inputs and provenance](SOURCES.md)
 - [Evidence limits](GAPS.md)
+- [Adapted model card template](reports/model_card.md)
