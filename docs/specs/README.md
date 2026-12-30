@@ -1,8 +1,13 @@
 # Model post-training specification
 
-Last updated: 2026-11-10
+Last updated: 2026-12-26
 
-Status: planned. No trainer, adapter, checkpoint importer, or package exists yet.
+The [SFT v1 API](sft-v1.md) handles supervised external-parent adaptation.
+The [DPO v1 API](dpo-v1.md) trains on chosen/rejected pairs with a frozen
+reference. It uses the initial parent by default and accepts an independently
+pinned portable reference. [Reward-weighted regression](reward-v1.md) uses
+frozen, externally scored episodes. Online policy learning and additional
+backends remain in the broader product target.
 
 ## Target consumer and interface
 
@@ -16,14 +21,19 @@ not a required checkout of model-pretraining.
 - SFT consumes instruction/chat examples. Preference optimization consumes
   chosen/rejected records with their source identities. Reward-based adaptation
   consumes an explicit reward/environment contract and observed rollout data.
-- Resume binds the base model, adaptation method, input identities, tokenizer,
-  template and training state. Incompatible requests must fail visibly.
+- Resume binds the base model, the reference model for DPO, the adaptation
+  method, input identities, tokenizer, template and training state.
+  Incompatible requests must fail visibly.
 - Results include adaptation metrics/status, parent-model lineage, resumable
   state, and a portable adapted model or adapter with its configuration/hash.
   A consumer must know whether an adapter still requires base weights.
 
-These are target behavioral interfaces, not implemented API signatures or a
-released artifact schema.
+The v1 contracts identify the implemented inputs, result and resume behavior
+for supervised and preference training.
+
+The [B1 and B2 operators](discovery-operators-v1.md) are separate building
+blocks for trainers that expose per-group derivatives and isolated virtual
+updates. The existing SFT and DPO training entry points are unchanged.
 
 ## Prerequisites and boundaries
 

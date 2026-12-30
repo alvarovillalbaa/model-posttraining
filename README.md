@@ -1,23 +1,49 @@
 # model-posttraining
 
-Last updated: 2026-11-10
+Last updated: 2026-12-26
 
 Adapt an existing language-model checkpoint with supervised, preference, or reward-based post-training.
 
-**Status: planned.** This repository contains the product boundary, target
-interfaces, inherited requirements, and a scoped implementation backlog. It has
-no executable engine or installable package.
+**Status:** Local supervised fine-tuning and direct preference optimization
+compose a caller-selected CPU backend. Both export full portable weights and
+a separate resume checkpoint. [Reward-weighted regression](docs/specs/reward-v1.md)
+adds offline adaptation from scored rollouts using the same CPU backend.
 
 ## Independent consumer
 
-A user with a compatible, permitted base checkpoint can adapt it without first using model-pretraining. The tool consumes explicit model, tokenizer, data/reward, and run configuration inputs and exports an adapted model or adapter.
+Supply compatible base weights, their digest, a full tokenizer identity,
+a vocabulary projection, pretokenized prompts and responses, and explicit
+packing and optimizer policies. The [SFT v1 contract](docs/specs/sft-v1.md)
+shows how to select the architecture, packer and optimizer modules.
+[DPO v1](docs/specs/dpo-v1.md) accepts tokenized chosen/rejected pairs with
+source-record digests and an optional separately pinned reference policy.
+Both checkpoints may come from any producer that provides the expected
+portable format.
+
+For admitted text rows, the [fixed chat template](docs/specs/chat-v1.md)
+builds audited assistant-only batches and matching generation prompts.
+Its integration checks also use a caller-selected Model Tokenizers package.
 
 ## Start here
 
-Read [the specification](docs/specs/README.md),
-[implementation blueprint](docs/specs/blueprint.md), and
-[scoped backlog](docs/specs/backlog.md). The specification is usable without a
-runtime installation; implementation acceptance is still future work.
+Read [masked SFT and preference objectives](docs/references/theory.md) for the
+shifted-target calculation and the distinction between context and loss.
+The [test guide](tests/README.md) exercises the actual backend and resume
+contract. The [component specification](docs/specs/README.md) and
+[scoped backlog](docs/specs/backlog.md) retain the remaining product scope.
+
+[Training-probe operators](docs/specs/discovery-operators-v1.md) provide
+constraint gradients and label acquisition arithmetic for the two proposed
+post-training methods. These functions require explicit numerical inputs.
+No scientific run or model improvement is claimed.
+
+## Local wheel
+
+Import `run_sft`, `run_dpo` and `SFTBackend` from the installed
+`model_posttraining` library. The caller supplies the backend modules.
+The CPU reference tests explicitly install Model Architectures, Model Data
+and Model Pretraining to exercise that interface.
+[Build and verify a local wheel](../lab/docs/references/local-wheel-verification.md)
 
 ## Ownership
 
