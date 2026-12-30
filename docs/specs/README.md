@@ -4,7 +4,7 @@ Last updated: 2026-12-26
 
 Status: planned. No trainer, adapter, checkpoint importer, or package exists yet.
 
-[Post-training method discovery](method-discovery.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
+[Post-training method discovery](method-discovery.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
 
 ## Target consumer and interface
 
@@ -52,4 +52,4 @@ A local fixture or improving training loss is not proof of model quality,
 safety, live provider acceptance, or research improvement.
 
 [Blueprint](blueprint.md) · [Backlog](backlog.md) ·
-[Source history](../sources/README.md)
+[Source history](../../SOURCES.md)

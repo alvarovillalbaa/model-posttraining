@@ -4,7 +4,7 @@ Last updated: 2026-11-10
 
 Status: planned. Derived from original Lab section 12; the exact mixed source
 is preserved in model-pretraining's pre-expansion history and identified in
-[the relocation map](../sources/repository-expansion-map.json).
+[the relocation map](../provenance/repository-expansion-map.json).
 
 ## SFT first
 

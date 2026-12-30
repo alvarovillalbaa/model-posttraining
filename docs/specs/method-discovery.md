@@ -1,6 +1,6 @@
 # Discovery B · Learning with fewer labels after prior adaptations
 
-[Training contract](README.md) · [Codex goal B](https://github.com/alvarovillalbaa/research-controller/blob/main/docs/specs/discovery-goals.md) · [Baseline checkpoints](https://github.com/alvarovillalbaa/model-pretraining/blob/main/docs/specs/from-scratch.md) · [Program and evidence](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
+[Training contract](README.md) · [Codex goal B](https://github.com/alvarovillalbaa/research-controller/blob/main/docs/specs/discovery-goals.md) · [Baseline checkpoints](https://github.com/alvarovillalbaa/model-pretraining/blob/main/docs/specs/from-scratch.md) · [Program and evidence](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
 
 **Status · research proposal.** Search for a new update or data-selection rule that improves independently scored reward and reference likelihood on unseen families while requiring fewer examples. Measure inherited damage, damage caused by the new method, and susceptibility to later updates separately. No finite evaluation demonstrates immunity to every possible algorithm. An unrestricted later optimizer could simply overwrite all weights.
 
