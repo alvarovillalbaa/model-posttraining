@@ -17,4 +17,4 @@ backend using explicit artifact and packing identities.
 
 Original planning inputs: Lab's Post-Training backlog and section 12 of its
 master blueprint. Source hashes and current destinations are in
-[the relocation map](../sources/repository-expansion-map.json).
+[the relocation map](../provenance/repository-expansion-map.json).

@@ -34,7 +34,7 @@ validation. A tokenizer can map different source strings to identical IDs.
 The trainer rejects equal token sequences even if the source bytes differ.
 For a bound JSONL export, hash the full accepted line so the source
 digest covers both completions as well as its verification provenance.
-For a [teacher-lineage export](../../../model-distillation/docs/specs/teacher-lineage-v1.md),
+For a [teacher-lineage export](https://github.com/alvarovillalbaa/model-distillation/blob/main/docs/specs/teacher-lineage-v1.md),
 the same full-line digest also binds both emission records. Identical tokens
 under a different declared teacher revision can yield identical learned
 parameters and a different checkpoint identity.

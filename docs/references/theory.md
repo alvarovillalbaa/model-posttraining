@@ -64,7 +64,7 @@ into a two-target loss. The block audit and the returned integer count must
 agree during both training and held-out evaluation. Equal counts can still
 hide a substitution of one target for another. The packing audit verifies
 the input layout, while independent causal tests exercise the scorer.
-[Owner examples](../../tests/integration/test_sft.py) · [Candidate handoff](../../../lab/docs/results/2026/11-21/sft-audited-target-count.md)
+[Owner examples](../../tests/integration/test_sft.py) · Candidate handoff (local Lab record `docs/results/2026/11-21/sft-audited-target-count.md`)
 
 ### Compare the model's scored inputs across splits
 
@@ -86,7 +86,7 @@ Changing a user message before a later supervised assistant reply changes
 the context for that reply. Changing a label changes the next-token
 objective even when the context is identical. These are distinct complete
 examples under the comparison.
-[Packing visibility](../../../model-data/docs/specs/chat-packing-v1.md#targets-and-visibility) · [Lab regression and verification](../../../lab/docs/results/2026/11-25/sft-supervised-split.md)
+[Packing visibility](https://github.com/alvarovillalbaa/model-data/blob/main/docs/specs/chat-packing-v1.md#targets-and-visibility) · Lab regression and verification (local Lab record `docs/results/2026/11-25/sft-supervised-split.md`)
 
 ## Preference optimization compares two conditional responses
 
@@ -160,7 +160,7 @@ nonpositive. Reversing the first pair with `beta = 1/16` gives loss
 `6.25e306` to binary64 precision, even though `exp(6.25e306)` cannot
 be represented. These steps preserve information across the four scores.
 Precision already lost within a branch score is outside this calculation.
-[Lab preference replay](../../../lab/docs/results/2026/11-21/dpo-finite-relative-margin.md)
+Lab preference replay (local Lab record `docs/results/2026/11-21/dpo-finite-relative-margin.md`)
 
 ### Scale the gradient before rounding
 
@@ -177,7 +177,7 @@ same branch difference gives about `-7.34e-40`, which the optimizer can
 still use. Evaluating the coefficient and product at higher precision
 before rounding preserves that update. The fixture uses a real CPU policy
 with opposing output-head weights and checks the saved Adam first moment.
-[Portable readback and worked optimizer values](../../../lab/docs/results/2026/11-21/dpo-scaled-gradient.md)
+Portable readback and worked optimizer values (local Lab record `docs/results/2026/11-21/dpo-scaled-gradient.md`)
 
 ### Identical token sequences provide no preference gradient
 
@@ -193,7 +193,7 @@ count toward the average and halve the other pair's gradient contribution.
 For example, `"4"` and `" 4 "` are distinct source strings. A tokenizer
 that strips surrounding whitespace would give them identical IDs.
 The trainer checks the sequences after tokenization and rejects the pair.
-[Preference construction and batch replay](../../../lab/docs/results/2026/11-20/preference-pair-distinctness.md)
+Preference construction and batch replay (local Lab record `docs/results/2026/11-20/preference-pair-distinctness.md`)
 
 ### Both policies must score the same targets
 
@@ -213,7 +213,7 @@ trainer checks each returned count independently for both branches and all
 scoring phases. The check detects missing or extra targets that change the
 count. A backend can return the expected count while scoring other positions,
 so the fixture also reconstructs scores from causal prefixes.
-[End-target replay and independent scoring](../../../lab/docs/results/2026/11-20/dpo-audited-target-count.md)
+End-target replay and independent scoring (local Lab record `docs/results/2026/11-20/dpo-audited-target-count.md`)
 
 ### Verify resume before scoring the reference
 
@@ -229,7 +229,7 @@ start a run with that artifact. A checkpoint from the earlier run still
 binds the original reference digest. The revised resume rejects the new
 reference with zero scoring calls. When the supplied inputs match, scoring
 once per branch gives the same losses and updates as an uninterrupted run.
-[Checkpoint identity and restore](../../../model-pretraining/docs/references/replay.md) · [Reference replacement replay](../../../lab/docs/results/2026/11-20/dpo-resume-scoring-preflight.md)
+[Checkpoint identity and restore](https://github.com/alvarovillalbaa/model-pretraining/blob/main/docs/references/replay.md) · Reference replacement replay (local Lab record `docs/results/2026/11-20/dpo-resume-scoring-preflight.md`)
 
 ### Rebuild the selected pairs before readback
 
@@ -240,14 +240,14 @@ changes. An independent reader can reconstruct the ordered pair records
 from the selected export and compare their digests with both the DPO
 context and the optimizer's dataset identity. Scoring then checks what
 the stored parameters predict on the held-out pairs.
-[Worked provenance check](../../../lab/docs/results/2026/11-21/dpo-selected-training-pairs.md)
+Worked provenance check (local Lab record `docs/results/2026/11-21/dpo-selected-training-pairs.md`)
 
 Before training, the caller can also replay the accepted export against
 its selected verification and teacher records. A fresh verification of
 the same tokens produces a new source record. The trainer carries the
 record's digest into the checkpoint, while the export replay checks that
 the digest came from the selected evidence.
-[Teacher lineage replay](../../../lab/docs/results/2026/11-21/teacher-lineage-export-replay.md)
+Teacher lineage replay (local Lab record `docs/results/2026/11-21/teacher-lineage-export-replay.md`)
 
 ## Start a new run from portable weights
 
@@ -264,7 +264,7 @@ different producer run identities. With identical supervised inputs and
 optimizer settings, their numerical trajectories can agree. Their raw
 artifact hashes differ, so their adaptation identities also differ. The
 base hash in the adaptation checkpoint binds the exact ancestor when the
-run resumes. The [indexed Lab handoff](../../../lab/experiments/indexed_sft_handoff/README.md)
+run resumes. The indexed Lab handoff (local Lab record `experiments/indexed_sft_handoff/README.md`)
 exercises both a fresh run with the altered parent and a rejected resume.
 
 The SFT backend digest also binds the selected optimizer source when the
@@ -273,7 +273,7 @@ Pretraining's AdamW underflow rule changes the indexed Lab fixture's backend
 digest. The same parent and supervised inputs can start a fresh adaptation
 with the new backend. Resuming the earlier adaptation requires its original
 backend digest and exact source for reproducibility.
-[Optimizer arithmetic and worked example](../../../model-pretraining/docs/references/theory.md#keep-a-representable-adamw-update-through-underflow)
+[Optimizer arithmetic and worked example](https://github.com/alvarovillalbaa/model-pretraining/blob/main/docs/references/theory.md#keep-a-representable-adamw-update-through-underflow)
 
 ## Keep data policy, model updates, and evaluation separate
 

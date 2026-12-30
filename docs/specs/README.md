@@ -9,6 +9,8 @@ pinned portable reference. [Reward-weighted regression](reward-v1.md) uses
 frozen, externally scored episodes. Online policy learning and additional
 backends remain in the broader product target.
 
+[Post-training method discovery](method-discovery.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
+
 ## Target consumer and interface
 
 A user supplies a permitted existing checkpoint from any compatible source,
@@ -60,4 +62,4 @@ A local fixture or improving training loss is not proof of model quality,
 safety, live provider acceptance, or research improvement.
 
 [Blueprint](blueprint.md) · [Backlog](backlog.md) ·
-[Source history](../sources/README.md)
+[Source history](../../SOURCES.md)

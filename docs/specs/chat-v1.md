@@ -99,5 +99,5 @@ Make the selected Model Data and Model Tokenizers packages available on
 the same import path. The checks exercise packing and tokenization only.
 
 ```sh
-PYTHONPATH=src:../model-data/src:../model-tokenizers/src python3 -B -m unittest discover -s tests/integration -p test_chat.py -v
+PYTHONPATH=src:../model-data/src:../model-data/packages/model-tokenizers/src python3 -B -m unittest discover -s tests/integration -p test_chat.py -v
 ```

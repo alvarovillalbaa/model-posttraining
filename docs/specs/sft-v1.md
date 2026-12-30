@@ -89,7 +89,7 @@ given to the optimizer. SFT creates one record per training block, named
 rebuild both hashes from the selected chats, vocabulary and packing policy.
 To identify the intended trainer, take the expected method and backend
 digests from the frozen run plan.
-[Lab readback example](../../../lab/experiments/controller_model_comparison/README.md#rebuild-the-training-evidence)
+Lab readback example (local Lab record `experiments/controller_model_comparison/README.md`)
 
 The [worked loss calculation](../references/theory.md) explains the
 role boundary. The [test guide](../../tests/README.md) exercises actual

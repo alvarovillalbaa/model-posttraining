@@ -1,6 +1,10 @@
 # model-posttraining
 
-Last updated: 2026-12-26
+<!-- project-family:start -->
+> **Project family:** [AI Research Lab](https://github.com/alvarovillalbaa#ai-research-lab) · **Area:** Model post-training
+<!-- project-family:end -->
+
+Last updated: 2026-12-30
 
 Adapt an existing language-model checkpoint with supervised, preference, or reward-based post-training.
 
@@ -8,6 +12,10 @@ Adapt an existing language-model checkpoint with supervised, preference, or rewa
 compose a caller-selected CPU backend. Both export full portable weights and
 a separate resume checkpoint. [Reward-weighted regression](docs/specs/reward-v1.md)
 adds offline adaptation from scored rollouts using the same CPU backend.
+
+[Post-training method discovery](docs/specs/method-discovery.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
+
+[2027 implementation plan · Local SFT, preferences, rewards and discovery](docs/roadmap/2027.md)
 
 ## Independent consumer
 
@@ -43,7 +51,7 @@ Import `run_sft`, `run_dpo` and `SFTBackend` from the installed
 `model_posttraining` library. The caller supplies the backend modules.
 The CPU reference tests explicitly install Model Architectures, Model Data
 and Model Pretraining to exercise that interface.
-[Build and verify a local wheel](../lab/docs/references/local-wheel-verification.md)
+Build and verify a local wheel (local Lab record `docs/references/local-wheel-verification.md`)
 
 ## Ownership
 
@@ -63,7 +71,9 @@ Lab may assemble pinned releases of this component; this component never
 requires Lab or a sibling checkout. Exchanges use explicit versioned artifact
 or endpoint references. Optional adapters must declare their own dependencies.
 
-[Source history and relocation map](docs/sources/README.md) explains the split.
+[Source history and relocation map](SOURCES.md) explains the split.
 MIT covers authored code and documentation. Third-party models, data, tools,
 and services retain their own terms. No source recovery, paid job, provider
 acceptance, or scientific result is established by these specifications.
+
+[References](REFERENCES.md) · [Sources](SOURCES.md) · [Evidence limits](GAPS.md)
