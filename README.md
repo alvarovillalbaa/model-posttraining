@@ -14,6 +14,8 @@ no executable engine or installable package.
 
 [Post-training method discovery](docs/specs/method-discovery.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
 
+[2027 implementation plan · Local SFT, preferences, rewards and discovery](docs/roadmap/2027.md)
+
 ## Independent consumer
 
 A user with a compatible, permitted base checkpoint can adapt it without first using model-pretraining. The tool consumes explicit model, tokenizer, data/reward, and run configuration inputs and exports an adapted model or adapter.
